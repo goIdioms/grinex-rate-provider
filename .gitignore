@@ -1,0 +1,4 @@
+.env
+*.exe
+usdt-rate-service
+coverage.out

@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package rates;
+
+option go_package = "github.com/goIdioms/grinex-rate-provider/pkg/proto";
+
+import "google/protobuf/timestamp.proto";
+
+message GetRatesRequest {
+  // Calculation method: "topN" or "avgNM"
+  string method = 1;
+  // N parameter for calculation
+  int32 n = 2;
+  // M parameter for avgNM calculation
+  int32 m = 3;
+}
+
+message GetRatesResponse {
+  // Ask price
+  double ask = 1;
+  // Bid price
+  double bid = 2;
+  // Timestamp when rate was received
+  google.protobuf.Timestamp timestamp = 3;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  bool healthy = 1;
+  string status = 2;
+}
+
+service RateService {
+  // Get USDT rates from Grinex exchange
+  rpc GetRates(GetRatesRequest) returns (GetRatesResponse);
+  // Health check endpoint
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}

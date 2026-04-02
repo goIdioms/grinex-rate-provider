@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS rates (
+    id BIGSERIAL PRIMARY KEY,
+    ask DECIMAL(20, 8) NOT NULL,
+    bid DECIMAL(20, 8) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_rates_created_at ON rates(created_at DESC);
